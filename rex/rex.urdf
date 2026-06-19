@@ -27,8 +27,8 @@
       <origin rpy="0 0 0" xyz="0 0 0"/>
     </collision>
     <inertial>
-      <mass value="1.20"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <mass value="2.8"/>
+      <inertia ixx="0.0017" ixy="0" ixz="0" iyy="0.00245" iyz="0" izz="0.00317"/>
     </inertial>
   </link>
 
@@ -76,7 +76,7 @@
     </collision>
     <inertial>
       <mass value="0.05"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000071" ixy="0" ixz="0" iyy="0.000034" iyz="0" izz="0.000064"/>
     </inertial>
   </link>
   <joint name="chassis_base_front" type="fixed">
@@ -99,7 +99,7 @@
     </collision>
     <inertial>
       <mass value="0.05"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000071" ixy="0" ixz="0" iyy="0.000027" iyz="0" izz="0.000057"/>
     </inertial>
   </link>
   <joint name="chassis_base_rear" type="fixed">
@@ -123,8 +123,9 @@
       <origin rpy="0 0 0" xyz="0 0 0"/>
     </collision>
     <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <mass value="0.10"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000053" ixy="0" ixz="0" iyy="0.000057" iyz="0" izz="0.000028"/>
     </inertial>
   </link>
   <link name="front_left_leg_link_cover">
@@ -137,7 +138,7 @@
     </visual>
     <inertial>
       <mass value="0.5"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
     </inertial>
   </link>
   <link name="front_left_leg_link">
@@ -156,7 +157,7 @@
     </collision>
     <inertial>
       <mass value="0.1"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000131" ixy="0" ixz="0" iyy="0.000127" iyz="0" izz="0.000017"/>
     </inertial>
   </link>
   <link name="front_left_foot_link">
@@ -175,7 +176,7 @@
     </collision>
     <inertial>
       <mass value="0.1"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000114" ixy="0" ixz="0" iyy="0.000116" iyz="0" izz="0.000009"/>
     </inertial>
   </link>
   <link name="front_left_toe_link">
@@ -195,7 +196,7 @@
     </collision>
     <inertial>
       <mass value="0.005"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
     </inertial>
   </link>
   <joint name="motor_front_left_shoulder" type="revolute">
@@ -203,15 +204,15 @@
     <child link="front_left_shoulder_link"/>
     <axis xyz="1 0 0"/>
     <origin rpy="0 0 0" xyz="-0.093 -0.036 0"/>
-    <limit effort="100.0" lower="-1.0" upper="1.0" velocity="0.7"/>
+    <limit effort="3.4" lower="-1.0" upper="1.0" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.5"/>
   </joint>
   <joint name="motor_front_left_leg" type="revolute">
     <parent link="front_left_shoulder_link"/>
     <child link="front_left_leg_link"/>
-    <axis xyz="0 1 0"/>
+    <axis xyz="0 -1 0"/>
     <origin rpy="0 0 0" xyz="0 -0.052 0"/>
-    <limit effort="100.0" lower="-2.17" upper="0.97" velocity="0.5"/>
+    <limit effort="3.4" lower="-0.97" upper="2.17" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.0"/>
   </joint>
   <joint name="front_left_leg_cover_joint" type="fixed">
@@ -222,9 +223,9 @@
   <joint name="foot_motor_front_left" type="revolute">
     <parent link="front_left_leg_link"/>
     <child link="front_left_foot_link"/>
-    <axis xyz="0 1 0"/>
+    <axis xyz="0 -1 0"/>
     <origin rpy="0 0 0" xyz="-0.01 0 -0.12"/>
-    <limit effort="100.0" lower="-0.1" upper="2.59" velocity="0.5"/>
+    <limit effort="3.4" lower="-2.59" upper="0.1" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.5"/>
   </joint>
   <joint name="front_left_toe" type="fixed">
@@ -248,8 +249,9 @@
       <origin rpy="0 0 0" xyz="0 0 0"/>
     </collision>
     <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <mass value="0.10"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000053" ixy="0" ixz="0" iyy="0.000057" iyz="0" izz="0.000028"/>
     </inertial>
   </link>
   <link name="front_right_leg_link_cover">
@@ -262,7 +264,7 @@
     </visual>
     <inertial>
       <mass value="0.5"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
     </inertial>
   </link>
   <link name="front_right_leg_link">
@@ -281,7 +283,7 @@
     </collision>
     <inertial>
       <mass value="0.1"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000131" ixy="0" ixz="0" iyy="0.000127" iyz="0" izz="0.000017"/>
     </inertial>
   </link>
   <link name="front_right_foot_link">
@@ -300,7 +302,7 @@
     </collision>
     <inertial>
       <mass value="0.1"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000114" ixy="0" ixz="0" iyy="0.000116" iyz="0" izz="0.000009"/>
     </inertial>
   </link>
   <link name="front_right_toe_link">
@@ -320,7 +322,7 @@
     </collision>
     <inertial>
       <mass value="0.005"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
     </inertial>
   </link>
   <joint name="motor_front_right_shoulder" type="revolute">
@@ -328,15 +330,15 @@
     <child link="front_right_shoulder_link"/>
     <axis xyz="1 0 0"/>
     <origin rpy="0 0 0" xyz="-0.093 0.036 0"/>
-    <limit effort="100.0" lower="-1.0" upper="1.0" velocity="0.7"/>
+    <limit effort="3.4" lower="-1.0" upper="1.0" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.5"/>
   </joint>
   <joint name="motor_front_right_leg" type="revolute">
     <parent link="front_right_shoulder_link"/>
     <child link="front_right_leg_link"/>
-    <axis xyz="0 1 0"/>
+    <axis xyz="0 -1 0"/>
     <origin rpy="0 0 0" xyz="0 0.052 0"/>
-    <limit effort="100.0" lower="-2.17" upper="0.97" velocity="0.5"/>
+    <limit effort="3.4" lower="-0.97" upper="2.17" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.0"/>
   </joint>
   <joint name="front_right_leg_cover_joint" type="fixed">
@@ -347,9 +349,9 @@
   <joint name="foot_motor_front_right" type="revolute">
     <parent link="front_right_leg_link"/>
     <child link="front_right_foot_link"/>
-    <axis xyz="0 1 0"/>
+    <axis xyz="0 -1 0"/>
     <origin rpy="0 0 0" xyz="-0.01 0 -0.12"/>
-    <limit effort="100.0" lower="-0.1" upper="2.59" velocity="0.5"/>
+    <limit effort="3.4" lower="-2.59" upper="0.1" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.5"/>
   </joint>
   <joint name="front_right_toe" type="fixed">
@@ -373,8 +375,9 @@
       <origin rpy="0 0 0" xyz="0 0 0"/>
     </collision>
     <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <mass value="0.10"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000053" ixy="0" ixz="0" iyy="0.000057" iyz="0" izz="0.000028"/>
     </inertial>
   </link>
   <link name="rear_left_leg_link_cover">
@@ -387,7 +390,7 @@
     </visual>
     <inertial>
       <mass value="0.5"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
     </inertial>
   </link>
   <link name="rear_left_leg_link">
@@ -406,7 +409,7 @@
     </collision>
     <inertial>
       <mass value="0.10"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000131" ixy="0" ixz="0" iyy="0.000127" iyz="0" izz="0.000017"/>
     </inertial>
   </link>
   <link name="rear_left_foot_link">
@@ -425,7 +428,7 @@
     </collision>
     <inertial>
       <mass value="0.1"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000114" ixy="0" ixz="0" iyy="0.000116" iyz="0" izz="0.000009"/>
     </inertial>
   </link>
   <link name="rear_left_toe_link">
@@ -445,7 +448,7 @@
     </collision>
     <inertial>
       <mass value="0.005"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
     </inertial>
   </link>
   <joint name="motor_rear_left_shoulder" type="revolute">
@@ -453,15 +456,15 @@
     <child link="rear_left_shoulder_link"/>
     <axis xyz="1 0 0"/>
     <origin rpy="0 0 0" xyz="0.093 -0.036 0"/>
-    <limit effort="100.0" lower="-1.0" upper="1.0" velocity="0.7"/>
+    <limit effort="3.4" lower="-1.0" upper="1.0" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.5"/>
   </joint>
   <joint name="motor_rear_left_leg" type="revolute">
     <parent link="rear_left_shoulder_link"/>
     <child link="rear_left_leg_link"/>
-    <axis xyz="0 1 0"/>
+    <axis xyz="0 -1 0"/>
     <origin rpy="0 0 0" xyz="0 -0.052 0"/>
-    <limit effort="100.0" lower="-2.17" upper="0.97" velocity="0.5"/>
+    <limit effort="3.4" lower="-0.97" upper="2.17" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.0"/>
   </joint>
   <joint name="rear_left_leg_cover_joint" type="fixed">
@@ -472,9 +475,9 @@
   <joint name="foot_motor_rear_left" type="revolute">
     <parent link="rear_left_leg_link"/>
     <child link="rear_left_foot_link"/>
-    <axis xyz="0 1 0"/>
+    <axis xyz="0 -1 0"/>
     <origin rpy="0 0 0" xyz="-0.01 0 -0.12"/>
-    <limit effort="100.0" lower="-0.1" upper="2.59" velocity="0.5"/>
+    <limit effort="3.4" lower="-2.59" upper="0.1" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.5"/>
   </joint>
   <joint name="rear_left_toe" type="fixed">
@@ -498,8 +501,9 @@
       <origin rpy="0 0 0" xyz="0 0 0"/>
     </collision>
     <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <mass value="0.10"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000053" ixy="0" ixz="0" iyy="0.000057" iyz="0" izz="0.000028"/>
     </inertial>
   </link>
   <link name="rear_right_leg_link_cover">
@@ -512,7 +516,7 @@
     </visual>
     <inertial>
       <mass value="0.5"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
     </inertial>
   </link>
   <link name="rear_right_leg_link">
@@ -531,7 +535,7 @@
     </collision>
     <inertial>
       <mass value="0.10"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000131" ixy="0" ixz="0" iyy="0.000127" iyz="0" izz="0.000017"/>
     </inertial>
   </link>
   <link name="rear_right_foot_link">
@@ -550,7 +554,7 @@
     </collision>
     <inertial>
       <mass value="0.1"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.000114" ixy="0" ixz="0" iyy="0.000116" iyz="0" izz="0.000009"/>
     </inertial>
   </link>
   <link name="rear_right_toe_link">
@@ -570,7 +574,7 @@
     </collision>
     <inertial>
       <mass value="0.005"/>
-      <inertia ixx="100" ixy="0" ixz="0" iyy="100" iyz="0" izz="100"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
     </inertial>
   </link>
   <joint name="motor_rear_right_shoulder" type="revolute">
@@ -578,15 +582,15 @@
     <child link="rear_right_shoulder_link"/>
     <axis xyz="1 0 0"/>
     <origin rpy="0 0 0" xyz="0.093 0.036 0"/>
-    <limit effort="100.0" lower="-1.0" upper="1.0" velocity="0.7"/>
+    <limit effort="3.4" lower="-1.0" upper="1.0" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.5"/>
   </joint>
   <joint name="motor_rear_right_leg" type="revolute">
     <parent link="rear_right_shoulder_link"/>
     <child link="rear_right_leg_link"/>
-    <axis xyz="0 1 0"/>
+    <axis xyz="0 -1 0"/>
     <origin rpy="0 0 0" xyz="0 0.052 0"/>
-    <limit effort="100.0" lower="-2.17" upper="0.97" velocity="0.5"/>
+    <limit effort="3.4" lower="-0.97" upper="2.17" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.0"/>
   </joint>
   <joint name="rear_right_leg_cover_joint" type="fixed">
@@ -597,9 +601,9 @@
   <joint name="foot_motor_rear_right" type="revolute">
     <parent link="rear_right_leg_link"/>
     <child link="rear_right_foot_link"/>
-    <axis xyz="0 1 0"/>
+    <axis xyz="0 -1 0"/>
     <origin rpy="0 0 0" xyz="-0.01 0 -0.12"/>
-    <limit effort="100.0" lower="-0.1" upper="2.59" velocity="0.5"/>
+    <limit effort="3.4" lower="-2.59" upper="0.1" velocity="8.7"/>
     <dynamics damping="0.0" friction="0.5"/>
   </joint>
   <joint name="rear_right_toe" type="fixed">

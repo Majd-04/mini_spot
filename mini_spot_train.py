@@ -2,17 +2,9 @@ import argparse
 import os
 import pickle
 import shutil
-from importlib import metadata
 
-try:
-    if int(metadata.version("rsl-rl-lib").split(".")[0]) < 5:
-        raise ImportError
-except (metadata.PackageNotFoundError, ImportError) as e:
-    raise ImportError("Please install 'rsl-rl-lib>=5.0.0'.") from e
 from rsl_rl.runners import OnPolicyRunner
-
 import genesis as gs
-
 from mini_spot_env import MINI_SPOT_ENV
 
 
@@ -34,7 +26,7 @@ def get_train_cfg(exp_name):
             "value_loss_coef": 1.0,
         },
         "actor": {
-            "class_name": "MLPModel",
+            "class_name": "RNNModel",
             "hidden_dims": [512, 256, 128],
             "activation": "elu",
             "distribution_cfg": {
@@ -42,15 +34,21 @@ def get_train_cfg(exp_name):
                 "init_std": 1.0,
                 "std_type": "scalar",
             },
+            "rnn_type": "lstm",
+            "rnn_hidden_dim": 256,
+            "rnn_num_layers": 1,
         },
         "critic": {
-            "class_name": "MLPModel",
+            "class_name": "RNNModel",
             "hidden_dims": [512, 256, 128],
             "activation": "elu",
+            "rnn_type": "lstm",
+            "rnn_hidden_dim": 256,
+            "rnn_num_layers": 1,
         },
         "obs_groups": {
             "actor": ["policy"],
-            "critic": ["policy"],
+            "critic": ["critic"],
         },
         "num_steps_per_env": 24,
         "save_interval": 100,
@@ -70,20 +68,20 @@ def get_cfgs():
             "motor_rear_left_shoulder": 0.0,
             "motor_rear_right_shoulder": 0.0,
             
-            # Thighs pitched backwards (within the [-2.17, 0.97] URDF limits)
-            "motor_front_left_leg": -0.8,    
-            "motor_front_right_leg": -0.8,
-            "motor_rear_left_leg": -0.8,
-            "motor_rear_right_leg": -0.8,
+            # Thighs pitched backwards (within the [-0.97, 2.17] URDF limits)
+            "motor_front_left_leg": 0.658319,    
+            "motor_front_right_leg": 0.658319,
+            "motor_rear_left_leg": 0.658319,
+            "motor_rear_right_leg": 0.658319,
             
-            # Knees bent forwards (within the [-0.1, 2.59] URDF limits)
-            "foot_motor_front_left": 1.6,    
-            "foot_motor_front_right": 1.6,
-            "foot_motor_rear_left": 1.6,
-            "foot_motor_rear_right": 1.6,
+            # Knees bent forwards (within the [-2.59, 0.1] URDF limits)
+            "foot_motor_front_left": -1.0472,    
+            "foot_motor_front_right": -1.0472,
+            "foot_motor_rear_left": -1.0472,
+            "foot_motor_rear_right": -1.0472,
         },
     
-        "joint names":  ['motor_front_left_shoulder',
+        "joint_names":  ['motor_front_left_shoulder',
                         'motor_front_right_shoulder',
                         'motor_rear_left_shoulder',
                         'motor_rear_right_shoulder',
@@ -97,13 +95,13 @@ def get_cfgs():
                         'foot_motor_rear_right'],
 
         # PD
-        "kp": 20.0,
-        "kd": 0.5,
+        "kp": 500.0,
+        "kd": 5.0,
         # termination
         "termination_if_roll_greater_than": 10,  # degree
         "termination_if_pitch_greater_than": 10,
         # base pose
-        "base_init_pos": [0.0, 0.0, 0.42],
+        "base_init_pos": [0.0, 0.0, 0.21],
         "base_init_quat": [1.0, 0.0, 0.0, 0.0],
         "episode_length_s": 20.0,
         "resampling_time_s": 4.0,
@@ -134,9 +132,9 @@ def get_cfgs():
     }
     command_cfg = {
         "num_commands": 3,
-        "lin_vel_x_range": [0.5, 0.5],
-        "lin_vel_y_range": [0, 0],
-        "ang_vel_range": [0, 0],
+        "lin_vel_x_range": [-0.5, 0.5],
+        "lin_vel_y_range": [-0.5, 0.5],
+        "ang_vel_range": [-0.5, 0.5],
     }
 
     return env_cfg, obs_cfg, reward_cfg, command_cfg
@@ -144,7 +142,7 @@ def get_cfgs():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("-e", "--exp_name", type=str, default="go2-walking")
+    parser.add_argument("-e", "--exp_name", type=str, default="mini_spot_walking")
     parser.add_argument("-B", "--num_envs", type=int, default=4096)
     parser.add_argument("--max_iterations", type=int, default=101)
     parser.add_argument("--seed", type=int, default=1)
@@ -171,11 +169,16 @@ def main():
 
     runner.learn(num_learning_iterations=args.max_iterations, init_at_random_ep_len=True)
 
+    # Export policy network to ONNX format
+    print("Exporting trained policy to ONNX...")
+    runner.export_policy_to_onnx(path=log_dir, filename="policy.onnx")
+    print(f"Exported policy successfully to {log_dir}/policy.onnx")
+
 
 if __name__ == "__main__":
     main()
 
 """
 # training
-python examples/locomotion/go2_train.py
+python mini_spot_train.py
 """

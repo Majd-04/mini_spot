@@ -1,15 +1,8 @@
 import argparse
 import os
 import pickle
-from importlib import metadata
 
 import torch
-
-try:
-    if int(metadata.version("rsl-rl-lib").split(".")[0]) < 5:
-        raise ImportError
-except (metadata.PackageNotFoundError, ImportError, ValueError) as e:
-    raise ImportError("Please install 'rsl-rl-lib>=5.0.0'.") from e
 from rsl_rl.runners import OnPolicyRunner
 
 import genesis as gs
@@ -19,7 +12,7 @@ from mini_spot_env import MINI_SPOT_ENV
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("-e", "--exp_name", type=str, default="go2-walking")
+    parser.add_argument("-e", "--exp_name", type=str, default="mini_spot_walking")
     parser.add_argument("--ckpt", type=int, default=100)
     args = parser.parse_args()
 
@@ -43,11 +36,24 @@ def main():
     runner.load(os.path.join(log_dir, f"model_{args.ckpt}.pt"))
     policy = runner.get_inference_policy(device=gs.device)
 
+    # Export policy network to ONNX format
+    print("Exporting policy checkpoint to ONNX...")
+    runner.export_policy_to_onnx(path=log_dir, filename="policy.onnx")
+    print(f"Exported policy successfully to {log_dir}/policy.onnx")
+
     obs_dict = env.reset()
     with torch.no_grad():
         while True:
+            print("\n================ Observation (Policy Input) ================")
+            print(obs_dict["policy"])
+            
             actions = policy(obs_dict)
+            
+            print("================ Action (Network Output) ================")
+            print(actions)
+            
             obs_dict, rews, dones, infos = env.step(actions)
+            policy.reset(dones)
 
 
 if __name__ == "__main__":
@@ -55,5 +61,5 @@ if __name__ == "__main__":
 
 """
 # evaluation
-python examples/locomotion/go2_eval.py -e go2-walking --ckpt 100
+python mini_spot_eval.py -e mini_spot_walking --ckpt 100
 """
